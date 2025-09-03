@@ -20,9 +20,9 @@ function App() {
   }, []);
 
   return (
-    &lt;div className="App"&gt;
-      &lt;Portfolio /&gt;
-    &lt;/div&gt;
+    <div className="App">
+      <Portfolio />
+    </div>
   );
 }
 
