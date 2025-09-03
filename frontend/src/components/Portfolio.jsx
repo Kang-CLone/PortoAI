@@ -53,20 +53,20 @@ function Nav() {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   return (
-    <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border"&gt;
-      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between"&gt;
-        <div className="flex items-center gap-2"&gt;
-          <div className="h-3 w-3 rounded-full bg-yellow-500 shadow-[0_0_20px_2px_rgba(234,179,8,0.6)]" /&gt;
-          <span className="font-semibold"&gt;Kang Clone</span&gt;
-        </div&gt;
-        <nav className="flex items-center gap-6"&gt;
-          <button className={linkClass} onClick={() =&gt; scrollTo("about")}&gt;About</button&gt;
-          <button className={linkClass} onClick={() =&gt; scrollTo("projects")}&gt;Projects</button&gt;
-          <button className={linkClass} onClick={() =&gt; scrollTo("skills")}&gt;Skills</button&gt;
-          <button className={linkClass} onClick={() =&gt; scrollTo("experience")}&gt;Experience</button&gt;
-          <Button variant="outline" className="border-yellow-500 text-yellow-600 hover:bg-yellow-500/10" onClick={() =&gt; scrollTo("contact")}&gt;
+    <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
+      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="h-3 w-3 rounded-full bg-yellow-500 shadow-[0_0_20px_2px_rgba(234,179,8,0.6)]" />
+          <span className="font-semibold">Kang Clone</span>
+        </div>
+        <nav className="flex items-center gap-6">
+          <button className={linkClass} onClick={() => scrollTo("about")}>About</button>
+          <button className={linkClass} onClick={() => scrollTo("projects")}>Projects</button>
+          <button className={linkClass} onClick={() => scrollTo("skills")}>Skills</button>
+          <button className={linkClass} onClick={() => scrollTo("experience")}>Experience</button>
+          <Button variant="outline" className="border-yellow-500 text-yellow-600 hover:bg-yellow-500/10" onClick={() => scrollTo("contact")}>
             Kontak
-          </Button&gt;
+          </Button>
         </nav&gt;
       </div&gt;
     </header&gt;
