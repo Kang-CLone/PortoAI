@@ -40,7 +40,7 @@ function useReveal() {
       { threshold: 0.2 }
     );
     io.observe(el);
-    return () =&gt; io.disconnect();
+    return () => io.disconnect();
   }, []);
   return { ref, visible };
 }
