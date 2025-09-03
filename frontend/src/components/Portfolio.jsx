@@ -48,7 +48,7 @@ function useReveal() {
 function Nav() {
   const linkClass =
     "text-sm font-medium text-foreground/80 hover:text-yellow-500 transition-colors";
-  const scrollTo = (id) =&gt; {
+  const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
