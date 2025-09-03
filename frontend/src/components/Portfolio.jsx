@@ -6,9 +6,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
-import { Separator } from "./ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { Progress } from "./ui/progress";
+import { Separator } from "./ui/separator";
+import { api } from "../lib/api";
+import AIWidget from "./AIWidget";
 import {
   Github,
   Linkedin,
@@ -16,11 +18,10 @@ import {
   Download,
   ArrowRight,
   Code2,
-  Briefcase,
   Star,
-  Image as ImageIcon,
   Camera,
   User,
+  Wand2,
 } from "lucide-react";
 
 const Section = ({ id, children }) => (
@@ -124,8 +125,7 @@ function Hero({ profilePhoto, setProfilePhoto, profile }) {
           <p className="text-foreground/80 max-w-xl">{profile.summary}</p>
           <div className="flex gap-3">
             <Button className="bg-yellow-500 text-black hover:bg-yellow-400" onClick={() => {
-              const el = document.getElementById("projects");
-              el?.scrollIntoView({ behavior: "smooth" });
+              document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
             }}>
               Lihat Proyek <ArrowRight className="h-4 w-4 ml-2" />
             </Button>
@@ -177,14 +177,14 @@ function About({ profile }) {
   );
 }
 
-function Projects({ items, onAdd }) {
+function Projects({ items, onAdd, onImprove }) {
   const { ref, visible } = useReveal();
   const [openForm, setOpenForm] = useState(false);
   const [form, setForm] = useState({ title: "", description: "", tags: "" });
 
   const submit = () => {
     if (!form.title) return;
-    onAdd({
+    const newProject = {
       id: "p" + Math.random().toString(36).slice(2, 7),
       title: form.title,
       description: form.description,
@@ -193,7 +193,9 @@ function Projects({ items, onAdd }) {
         .map((t) => t.trim())
         .filter(Boolean),
       link: "#",
-    });
+      created_at: new Date().toISOString(),
+    };
+    onAdd(newProject);
     setForm({ title: "", description: "", tags: "" });
     setOpenForm(false);
   };
@@ -240,6 +242,11 @@ function Projects({ items, onAdd }) {
                       {t}
                     </Badge>
                   ))}
+                </div>
+                <div className="mt-4">
+                  <Button variant="outline" className="border-yellow-600 text-yellow-600 hover:bg-yellow-500/10" onClick={() => onImprove(p)}>
+                    <Wand2 className="h-4 w-4 mr-2" /> Perindah AI
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -314,15 +321,31 @@ function Contact() {
   const { ref, visible } = useReveal();
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [draft, setDraft] = useState("");
 
-  const submit = () => {
+  const submit = async () => {
     if (!form.name || !form.email || !form.message) return;
-    const inbox = JSON.parse(localStorage.getItem("kc_messages") || "[]");
-    inbox.push({ ...form, at: new Date().toISOString() });
-    localStorage.setItem("kc_messages", JSON.stringify(inbox));
+    try {
+      await api.sendMessage(form);
+    } catch (e) {
+      // fallback local
+      const inbox = JSON.parse(localStorage.getItem("kc_messages") || "[]");
+      inbox.push({ ...form, at: new Date().toISOString() });
+      localStorage.setItem("kc_messages", JSON.stringify(inbox));
+    }
     setSent(true);
     setForm({ name: "", email: "", message: "" });
     setTimeout(() => setSent(false), 4000);
+  };
+
+  const genDraft = async () => {
+    if (!form.name || !form.email || !form.message) return;
+    try {
+      const res = await api.aiReplyContact(form);
+      setDraft(res.draft);
+    } catch (e) {
+      setDraft("Halo! Terima kasih sudah menghubungi. Saya akan balas segera. (Mock)");
+    }
   };
 
   return (
@@ -337,12 +360,20 @@ function Contact() {
               <Input placeholder="Nama" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
               <Input type="email" placeholder="Email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
               <Textarea rows={4} placeholder="Pesan" value={form.message} onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))} />
-              <Button className="bg-yellow-500 text-black hover:bg-yellow-400" onClick={submit}>Kirim</Button>
+              <div className="flex gap-2">
+                <Button className="bg-yellow-500 text-black hover:bg-yellow-400" onClick={submit}>Kirim</Button>
+                <Button variant="outline" className="border-yellow-600 text-yellow-600 hover:bg-yellow-500/10" onClick={genDraft}><Wand2 className="h-4 w-4 mr-2"/>AI Draft</Button>
+              </div>
               {sent && (
                 <Alert>
                   <AlertTitle>Terkirim!</AlertTitle>
-                  <AlertDescription>Pesanmu tersimpan secara lokal (mock).</AlertDescription>
+                  <AlertDescription>Pesanmu tersimpan (DB atau lokal jika offline).</AlertDescription>
                 </Alert>
+              )}
+              {draft && (
+                <Card className="bg-neutral-900">
+                  <CardContent className="p-3 text-sm text-foreground/80">{draft}</CardContent>
+                </Card>
               )}
             </CardContent>
           </Card>
@@ -386,10 +417,67 @@ function Footer() {
 export default function Portfolio() {
   const [data, setData] = useLocalStorage("kc_data", initialData);
   const [photo, setPhoto] = useLocalStorage("kc_profile_photo", "");
+  const [loading, setLoading] = useState(true);
 
-  const addProject = (p) => {
+  useEffect(() => {
+    let mounted = true;
+    async function load() {
+      try {
+        const [profile, projects, skills, experience] = await Promise.all([
+          api.getProfile(),
+          api.listProjects(),
+          api.listSkills(),
+          api.listExperience(),
+        ]);
+        if (!mounted) return;
+        setData({ profile, projects, skills, experience });
+      } catch (e) {
+        // fallback to mock already in localStorage
+      } finally {
+        setLoading(false);
+      }
+    }
+    load();
+    return () => (mounted = False);
+  }, []);
+
+  const addProject = async (p) => {
+    // Optimistic
     setData((d) => ({ ...d, projects: [p, ...d.projects] }));
+    try {
+      const created = await api.createProject(p);
+      setData((d) => ({ ...d, projects: d.projects.map((x) => (x.id === p.id ? created : x)) }));
+    } catch (e) {
+      // keep local
+    }
   };
+
+  const improveProject = async (project) => {
+    try {
+      const res = await api.aiSummarizeProject({
+        title: project.title,
+        description: project.description,
+        tags: project.tags,
+      });
+      const updated = { description: res.improved };
+      setData((d) => ({
+        ...d,
+        projects: d.projects.map((x) => (x.id === project.id ? { ...x, ...updated } : x)),
+      }));
+      // Try persist
+      await api.updateProject(project.id, updated);
+    } catch (e) {
+      // ignore
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <span className="text-foreground/70">Memuat...</span>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -397,12 +485,13 @@ export default function Portfolio() {
       <main>
         <Hero profilePhoto={photo} setProfilePhoto={setPhoto} profile={data.profile} />
         <About profile={data.profile} />
-        <Projects items={data.projects} onAdd={addProject} />
+        <Projects items={data.projects} onAdd={addProject} onImprove={improveProject} />
         <Skills items={data.skills} />
         <Experience items={data.experience} />
         <Contact />
       </main>
       <Footer />
+      <AIWidget />
     </div>
   );
 }
