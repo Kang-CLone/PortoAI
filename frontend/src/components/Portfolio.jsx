@@ -438,7 +438,7 @@ export default function Portfolio() {
       }
     }
     load();
-    return () => (mounted = False);
+    return () => { mounted = false };
   }, []);
 
   const addProject = async (p) => {
