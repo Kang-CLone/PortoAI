@@ -80,7 +80,7 @@ function PhotoUploader({ value, onChange }) {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () =&gt; onChange(reader.result);
+    reader.onload = () => onChange(reader.result);
     reader.readAsDataURL(file);
   };
   return (
