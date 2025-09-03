@@ -75,8 +75,8 @@ function Nav() {
 
 function PhotoUploader({ value, onChange }) {
   const inputRef = useRef();
-  const pick = () =&gt; inputRef.current?.click();
-  const handle = (e) =&gt; {
+  const pick = () => inputRef.current?.click();
+  const handle = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
