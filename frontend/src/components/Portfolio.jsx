@@ -32,11 +32,11 @@ const Section = ({ id, children }) => (
 function useReveal() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
-  useEffect(() =&gt; {
+  useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      (entries) =&gt; entries.forEach((e) =&gt; e.isIntersecting &amp;&amp; setVisible(true)),
+      (entries) => entries.forEach((e) => e.isIntersecting && setVisible(true)),
       { threshold: 0.2 }
     );
     io.observe(el);
