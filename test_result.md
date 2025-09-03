@@ -101,3 +101,146 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test FastAPI backend endpoints for Kang Clone portfolio. Base URL prefix /api (ingress). Validate CRUD and AI stubs."
+
+backend:
+  - task: "Health Endpoint"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ GET /api/ returns {'message': 'Hello World'} as expected. Status 200 OK."
+
+  - task: "Bootstrap Profile Endpoint"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ GET /api/profile returns default profile with name 'Kang Clone' and all required fields."
+
+  - task: "Bootstrap Projects Endpoint"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ GET /api/projects returns 3 default projects, meeting requirement of >=3."
+
+  - task: "Bootstrap Skills Endpoint"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ GET /api/skills returns 5 default skills, meeting requirement of >=5."
+
+  - task: "Bootstrap Experience Endpoint"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ GET /api/experience returns 2 default experience entries, meeting requirement of >=2."
+
+  - task: "Projects CRUD Operations"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ Full CRUD tested: POST /api/projects creates with same ID, PUT /api/projects/{id} updates description, DELETE /api/projects/{id} removes successfully. All operations working correctly."
+
+  - task: "Messages Endpoint"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ POST /api/messages creates message with name, email, message fields and returns object with generated ID."
+
+  - task: "AI Chat Stub"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ POST /api/ai/chat with 'siapa kamu?' returns reply and meta.mock=true as expected."
+
+  - task: "AI Summarize Project Stub"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ POST /api/ai/summarize_project returns improved string with title and truncated description."
+
+  - task: "AI Reply Contact Stub"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ POST /api/ai/reply_contact returns draft response with personalized greeting and message acknowledgment."
+
+frontend:
+  # No frontend testing performed as per instructions
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "All backend endpoints tested and validated"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "testing"
+    message: "Comprehensive backend testing completed. All 13 test cases passed (100% success rate). Health endpoint, bootstrap endpoints, CRUD operations, messages, and AI stubs all working correctly. Backend API is fully functional with proper /api prefix routing."
