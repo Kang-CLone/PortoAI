@@ -67,9 +67,9 @@ function Nav() {
           <Button variant="outline" className="border-yellow-500 text-yellow-600 hover:bg-yellow-500/10" onClick={() => scrollTo("contact")}>
             Kontak
           </Button>
-        </nav&gt;
-      </div&gt;
-    </header&gt;
+        </nav>
+      </div>
+    </header>
   );
 }
 
@@ -84,96 +84,96 @@ function PhotoUploader({ value, onChange }) {
     reader.readAsDataURL(file);
   };
   return (
-    <div className="relative group"&gt;
-      <div className="h-40 w-40 rounded-full bg-neutral-900 border border-yellow-600 shadow-[0_0_60px_8px_rgba(234,179,8,0.12)] overflow-hidden flex items-center justify-center"&gt;
+    <div className="relative group">
+      <div className="h-40 w-40 rounded-full bg-neutral-900 border border-yellow-600 shadow-[0_0_60px_8px_rgba(234,179,8,0.12)] overflow-hidden flex items-center justify-center">
         {value ? (
-          <img src={value} alt="Foto profil" className="h-full w-full object-cover" /&gt;
+          <img src={value} alt="Foto profil" className="h-full w-full object-cover" />
         ) : (
-          <div className="flex flex-col items-center gap-2 text-foreground/60"&gt;
-            <User className="h-8 w-8" /&gt;
-            <span className="text-xs"&gt;Upload foto</span&gt;
-          </div&gt;
+          <div className="flex flex-col items-center gap-2 text-foreground/60">
+            <User className="h-8 w-8" />
+            <span className="text-xs">Upload foto</span>
+          </div>
         )}
-      </div&gt;
-      <Button size="sm" variant="secondary" className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-yellow-500 text-black hover:bg-yellow-400" onClick={pick}&gt;
-        <Camera className="h-4 w-4 mr-1" /&gt; Ganti Foto
-      </Button&gt;
-      <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handle} /&gt;
-    </div&gt;
+      </div>
+      <Button size="sm" variant="secondary" className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-yellow-500 text-black hover:bg-yellow-400" onClick={pick}>
+        <Camera className="h-4 w-4 mr-1" /> Ganti Foto
+      </Button>
+      <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handle} />
+    </div>
   );
 }
 
 function Hero({ profilePhoto, setProfilePhoto, profile }) {
   const { ref, visible } = useReveal();
   return (
-    <div ref={ref} className="relative overflow-hidden"&gt;
-      <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-yellow-500/10 blur-3xl pointer-events-none" /&gt;
+    <div ref={ref} className="relative overflow-hidden">
+      <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-yellow-500/10 blur-3xl pointer-events-none" />
       <div className={`mx-auto max-w-6xl px-4 pt-16 pb-24 grid md:grid-cols-2 gap-10 items-center transition-all duration-700 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      }`}&gt;
-        <div className="space-y-6"&gt;
-          <span className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-yellow-500"&gt;
-            <Star className="h-4 w-4" /&gt; Anak IT
-          </span&gt;
-          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight"&gt;
+      }`}>
+        <div className="space-y-6">
+          <span className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-yellow-500">
+            <Star className="h-4 w-4" /> Anak IT
+          </span>
+          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight">
             Kang Clone
-            <span className="block text-lg md:text-2xl font-semibold text-foreground/70 mt-2"&gt;
+            <span className="block text-lg md:text-2xl font-semibold text-foreground/70 mt-2">
               Software Engineer — fokus di web modern
-            </span&gt;
-          </h1&gt;
-          <p className="text-foreground/80 max-w-xl"&gt;{profile.summary}</p&gt;
-          <div className="flex gap-3"&gt;
-            <Button className="bg-yellow-500 text-black hover:bg-yellow-400" onClick={() =&gt; {
+            </span>
+          </h1>
+          <p className="text-foreground/80 max-w-xl">{profile.summary}</p>
+          <div className="flex gap-3">
+            <Button className="bg-yellow-500 text-black hover:bg-yellow-400" onClick={() => {
               const el = document.getElementById("projects");
               el?.scrollIntoView({ behavior: "smooth" });
-            }}&gt;
-              Lihat Proyek <ArrowRight className="h-4 w-4 ml-2" /&gt;
-            </Button&gt;
-            <Button variant="outline" className="border-yellow-500 text-yellow-600 hover:bg-yellow-500/10" onClick={() =&gt; alert("CV akan tersedia nanti.")}&gt;
-              <Download className="h-4 w-4 mr-2" /&gt; Download CV
-            </Button&gt;
-          </div&gt;
-          <div className="flex gap-4 pt-2"&gt;
-            <a href={profile.socials.github} target="_blank" rel="noreferrer" className="text-foreground/70 hover:text-yellow-500 transition-colors"&gt;
-              <Github /&gt;
-            </a&gt;
-            <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="text-foreground/70 hover:text-yellow-500 transition-colors"&gt;
-              <Linkedin /&gt;
-            </a&gt;
-            <a href={`mailto:${profile.email}`} className="text-foreground/70 hover:text-yellow-500 transition-colors"&gt;
-              <Mail /&gt;
-            </a&gt;
-          </div&gt;
-        </div&gt;
-        <div className="flex md:justify-end justify-center"&gt;
-          <PhotoUploader value={profilePhoto} onChange={setProfilePhoto} /&gt;
-        </div&gt;
-      </div&gt;
-    </div&gt;
+            }}>
+              Lihat Proyek <ArrowRight className="h-4 w-4 ml-2" />
+            </Button>
+            <Button variant="outline" className="border-yellow-500 text-yellow-600 hover:bg-yellow-500/10" onClick={() => alert("CV akan tersedia nanti.")}>
+              <Download className="h-4 w-4 mr-2" /> Download CV
+            </Button>
+          </div>
+          <div className="flex gap-4 pt-2">
+            <a href={profile.socials.github} target="_blank" rel="noreferrer" className="text-foreground/70 hover:text-yellow-500 transition-colors">
+              <Github />
+            </a>
+            <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="text-foreground/70 hover:text-yellow-500 transition-colors">
+              <Linkedin />
+            </a>
+            <a href={`mailto:${profile.email}`} className="text-foreground/70 hover:text-yellow-500 transition-colors">
+              <Mail />
+            </a>
+          </div>
+        </div>
+        <div className="flex md:justify-end justify-center">
+          <PhotoUploader value={profilePhoto} onChange={setProfilePhoto} />
+        </div>
+      </div>
+    </div>
   );
 }
 
 function About({ profile }) {
   const { ref, visible } = useReveal();
   return (
-    <Section id="about"&gt;
+    <Section id="about">
       <div ref={ref} className={`mx-auto max-w-6xl px-4 py-12 transition-all duration-700 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      }`}&gt;
-        <Card&gt;
-          <CardHeader&gt;
-            <CardTitle&gt;Tentang Saya</CardTitle&gt;
-          </CardHeader&gt;
-          <CardContent className="text-foreground/80"&gt;
-            <p&gt;{profile.summary}</p&gt;
-            <div className="mt-4 flex flex-wrap gap-2 text-sm"&gt;
-              <Badge className="bg-yellow-600 text-black hover:bg-yellow-500"&gt;{profile.location}</Badge&gt;
-              <Badge variant="outline" className="border-yellow-600 text-yellow-600"&gt;{profile.availability}</Badge&gt;
-            </div&gt;
-          </CardContent&gt;
-        </Card&gt;
-      </div&gt;
-    </Section&gt;
+      }`}>
+        <Card>
+          <CardHeader>
+            <CardTitle>Tentang Saya</CardTitle>
+          </CardHeader>
+          <CardContent className="text-foreground/80">
+            <p>{profile.summary}</p>
+            <div className="mt-4 flex flex-wrap gap-2 text-sm">
+              <Badge className="bg-yellow-600 text-black hover:bg-yellow-500">{profile.location}</Badge>
+              <Badge variant="outline" className="border-yellow-600 text-yellow-600">{profile.availability}</Badge>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </Section>
   );
 }
 
@@ -182,7 +182,7 @@ function Projects({ items, onAdd }) {
   const [openForm, setOpenForm] = useState(false);
   const [form, setForm] = useState({ title: "", description: "", tags: "" });
 
-  const submit = () =&gt; {
+  const submit = () => {
     if (!form.title) return;
     onAdd({
       id: "p" + Math.random().toString(36).slice(2, 7),
@@ -190,7 +190,7 @@ function Projects({ items, onAdd }) {
       description: form.description,
       tags: form.tags
         .split(",")
-        .map((t) =&gt; t.trim())
+        .map((t) => t.trim())
         .filter(Boolean),
       link: "#",
     });
@@ -199,114 +199,114 @@ function Projects({ items, onAdd }) {
   };
 
   return (
-    <Section id="projects"&gt;
+    <Section id="projects">
       <div ref={ref} className={`mx-auto max-w-6xl px-4 py-12 transition-all duration-700 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      }`}&gt;
-        <div className="flex items-center justify-between mb-6"&gt;
-          <h2 className="text-2xl font-bold"&gt;Proyek Pilihan</h2&gt;
-          <Button className="bg-yellow-500 text-black hover:bg-yellow-400" onClick={() =&gt; setOpenForm((v) =&gt; !v)}&gt;
-            <Code2 className="h-4 w-4 mr-2" /&gt; Tambah Proyek
-          </Button&gt;
-        </div&gt;
-        {openForm &amp;&amp; (
-          <Card className="mb-6"&gt;
-            <CardContent className="p-4 grid md:grid-cols-3 gap-3"&gt;
-              <Input placeholder="Judul" value={form.title} onChange={(e) =&gt; setForm((f) =&gt; ({ ...f, title: e.target.value }))} /&gt;
-              <Input placeholder="Tag (pisah koma)" value={form.tags} onChange={(e) =&gt; setForm((f) =&gt; ({ ...f, tags: e.target.value }))} /&gt;
-              <div className="flex gap-2"&gt;
-                <Button className="bg-yellow-500 text-black hover:bg-yellow-400" onClick={submit}&gt;Simpan</Button&gt;
-                <Button variant="outline" onClick={() =&gt; setOpenForm(false)}&gt;Batal</Button&gt;
-              </div&gt;
-              <div className="md:col-span-3"&gt;
-                <Textarea rows={3} placeholder="Deskripsi" value={form.description} onChange={(e) =&gt; setForm((f) =&gt; ({ ...f, description: e.target.value }))} /&gt;
-              </div&gt;
-            </CardContent&gt;
-          </Card&gt;
+      }`}>
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl font-bold">Proyek Pilihan</h2>
+          <Button className="bg-yellow-500 text-black hover:bg-yellow-400" onClick={() => setOpenForm((v) => !v)}>
+            <Code2 className="h-4 w-4 mr-2" /> Tambah Proyek
+          </Button>
+        </div>
+        {openForm && (
+          <Card className="mb-6">
+            <CardContent className="p-4 grid md:grid-cols-3 gap-3">
+              <Input placeholder="Judul" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} />
+              <Input placeholder="Tag (pisah koma)" value={form.tags} onChange={(e) => setForm((f) => ({ ...f, tags: e.target.value }))} />
+              <div className="flex gap-2">
+                <Button className="bg-yellow-500 text-black hover:bg-yellow-400" onClick={submit}>Simpan</Button>
+                <Button variant="outline" onClick={() => setOpenForm(false)}>Batal</Button>
+              </div>
+              <div className="md:col-span-3">
+                <Textarea rows={3} placeholder="Deskripsi" value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} />
+              </div>
+            </CardContent>
+          </Card>
         )}
-        <div className="grid md:grid-cols-3 gap-6"&gt;
-          {items.map((p) =&gt; (
-            <Card key={p.id} className="group hover:shadow-lg transition-shadow"&gt;
-              <CardHeader&gt;
-                <CardTitle className="flex items-center justify-between"&gt;
+        <div className="grid md:grid-cols-3 gap-6">
+          {items.map((p) => (
+            <Card key={p.id} className="group hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <CardTitle className="flex items-center justify-between">
                   {p.title}
-                </CardTitle&gt;
-              </CardHeader&gt;
-              <CardContent&gt;
-                <p className="text-sm text-foreground/80"&gt;{p.description}</p&gt;
-                <div className="mt-4 flex flex-wrap gap-2"&gt;
-                  {p.tags.map((t) =&gt; (
-                    <Badge key={t} variant="secondary" className="bg-neutral-800 text-yellow-400 border border-neutral-700"&gt;
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-foreground/80">{p.description}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {p.tags.map((t) => (
+                    <Badge key={t} variant="secondary" className="bg-neutral-800 text-yellow-400 border border-neutral-700">
                       {t}
-                    </Badge&gt;
+                    </Badge>
                   ))}
-                </div&gt;
-              </CardContent&gt;
-            </Card&gt;
+                </div>
+              </CardContent>
+            </Card>
           ))}
-        </div&gt;
-      </div&gt;
-    </Section&gt;
+        </div>
+      </div>
+    </Section>
   );
 }
 
 function Skills({ items }) {
   const { ref, visible } = useReveal();
   return (
-    <Section id="skills"&gt;
+    <Section id="skills">
       <div ref={ref} className={`mx-auto max-w-6xl px-4 py-12 transition-all duration-700 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      }`}&gt;
-        <h2 className="text-2xl font-bold mb-6"&gt;Keahlian</h2&gt;
-        <div className="grid md:grid-cols-2 gap-6"&gt;
-          {items.map((s) =&gt; (
-            <Card key={s.name}&gt;
-              <CardContent className="p-4"&gt;
-                <div className="flex items-center justify-between mb-2"&gt;
-                  <span className="font-medium"&gt;{s.name}</span&gt;
-                  <span className="text-sm text-yellow-500"&gt;{s.level}%</span&gt;
-                </div&gt;
-                <Progress value={s.level} className="h-2 bg-neutral-900" /&gt;
-              </CardContent&gt;
-            </Card&gt;
+      }`}>
+        <h2 className="text-2xl font-bold mb-6">Keahlian</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          {items.map((s) => (
+            <Card key={s.name}>
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-medium">{s.name}</span>
+                  <span className="text-sm text-yellow-500">{s.level}%</span>
+                </div>
+                <Progress value={s.level} className="h-2 bg-neutral-900" />
+              </CardContent>
+            </Card>
           ))}
-        </div&gt;
-      </div&gt;
-    </Section&gt;
+        </div>
+      </div>
+    </Section>
   );
 }
 
 function Experience({ items }) {
   const { ref, visible } = useReveal();
   return (
-    <Section id="experience"&gt;
+    <Section id="experience">
       <div ref={ref} className={`mx-auto max-w-6xl px-4 py-12 transition-all duration-700 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      }`}&gt;
-        <h2 className="text-2xl font-bold mb-6"&gt;Pengalaman</h2&gt;
-        <div className="relative pl-6"&gt;
-          <div className="absolute left-2 top-0 bottom-0 w-0.5 bg-neutral-800" /&gt;
-          {items.map((e) =&gt; (
-            <div key={e.id} className="relative mb-8"&gt;
-              <div className="absolute -left-[7px] top-1 h-3 w-3 rounded-full bg-yellow-500" /&gt;
-              <Card&gt;
-                <CardContent className="p-4"&gt;
-                  <div className="flex items-center justify-between"&gt;
-                    <div className="font-semibold"&gt;{e.role} — {e.company}</div&gt;
-                    <span className="text-sm text-foreground/60"&gt;{e.period}</span&gt;
-                  </div&gt;
-                  <ul className="mt-2 list-disc pl-5 text-sm text-foreground/80 space-y-1"&gt;
-                    {e.bullets.map((b, i) =&gt; (
-                      <li key={i}&gt;{b}</li&gt;
+      }`}>
+        <h2 className="text-2xl font-bold mb-6">Pengalaman</h2>
+        <div className="relative pl-6">
+          <div className="absolute left-2 top-0 bottom-0 w-0.5 bg-neutral-800" />
+          {items.map((e) => (
+            <div key={e.id} className="relative mb-8">
+              <div className="absolute -left-[7px] top-1 h-3 w-3 rounded-full bg-yellow-500" />
+              <Card>
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div className="font-semibold">{e.role} — {e.company}</div>
+                    <span className="text-sm text-foreground/60">{e.period}</span>
+                  </div>
+                  <ul className="mt-2 list-disc pl-5 text-sm text-foreground/80 space-y-1">
+                    {e.bullets.map((b, i) => (
+                      <li key={i}>{b}</li>
                     ))}
-                  </ul&gt;
-                </CardContent&gt;
-              </Card&gt;
-            </div&gt;
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
           ))}
-        </div&gt;
-      </div&gt;
-    </Section&gt;
+        </div>
+      </div>
+    </Section>
   );
 }
 
@@ -315,71 +315,71 @@ function Contact() {
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
-  const submit = () =&gt; {
+  const submit = () => {
     if (!form.name || !form.email || !form.message) return;
     const inbox = JSON.parse(localStorage.getItem("kc_messages") || "[]");
     inbox.push({ ...form, at: new Date().toISOString() });
     localStorage.setItem("kc_messages", JSON.stringify(inbox));
     setSent(true);
     setForm({ name: "", email: "", message: "" });
-    setTimeout(() =&gt; setSent(false), 4000);
+    setTimeout(() => setSent(false), 4000);
   };
 
   return (
-    <Section id="contact"&gt;
+    <Section id="contact">
       <div ref={ref} className={`mx-auto max-w-6xl px-4 py-12 transition-all duration-700 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      }`}&gt;
-        <h2 className="text-2xl font-bold mb-6"&gt;Kontak</h2&gt;
-        <div className="grid md:grid-cols-2 gap-6"&gt;
-          <Card&gt;
-            <CardContent className="p-4 space-y-3"&gt;
-              <Input placeholder="Nama" value={form.name} onChange={(e) =&gt; setForm((f) =&gt; ({ ...f, name: e.target.value }))} /&gt;
-              <Input type="email" placeholder="Email" value={form.email} onChange={(e) =&gt; setForm((f) =&gt; ({ ...f, email: e.target.value }))} /&gt;
-              <Textarea rows={4} placeholder="Pesan" value={form.message} onChange={(e) =&gt; setForm((f) =&gt; ({ ...f, message: e.target.value }))} /&gt;
-              <Button className="bg-yellow-500 text-black hover:bg-yellow-400" onClick={submit}&gt;Kirim</Button&gt;
-              {sent &amp;&amp; (
-                <Alert&gt;
-                  <AlertTitle&gt;Terkirim!</AlertTitle&gt;
-                  <AlertDescription&gt;Pesanmu tersimpan secara lokal (mock).</AlertDescription&gt;
-                </Alert&gt;
+      }`}>
+        <h2 className="text-2xl font-bold mb-6">Kontak</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          <Card>
+            <CardContent className="p-4 space-y-3">
+              <Input placeholder="Nama" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
+              <Input type="email" placeholder="Email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
+              <Textarea rows={4} placeholder="Pesan" value={form.message} onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))} />
+              <Button className="bg-yellow-500 text-black hover:bg-yellow-400" onClick={submit}>Kirim</Button>
+              {sent && (
+                <Alert>
+                  <AlertTitle>Terkirim!</AlertTitle>
+                  <AlertDescription>Pesanmu tersimpan secara lokal (mock).</AlertDescription>
+                </Alert>
               )}
-            </CardContent&gt;
-          </Card&gt;
-          <Card&gt;
-            <CardContent className="p-4 space-y-2 text-sm text-foreground/80"&gt;
-              <p&gt;Saya terbuka untuk kolaborasi, freelance, atau full-time.</p&gt;
-              <div className="flex gap-3 pt-2"&gt;
-                <a href="#" className="inline-flex items-center gap-2 text-foreground/70 hover:text-yellow-500"&gt;
-                  <Github className="h-4 w-4" /&gt; GitHub
-                </a&gt;
-                <a href="#" className="inline-flex items-center gap-2 text-foreground/70 hover:text-yellow-500"&gt;
-                  <Linkedin className="h-4 w-4" /&gt; LinkedIn
-                </a&gt;
-                <a href="mailto:kang.clone@example.com" className="inline-flex items-center gap-2 text-foreground/70 hover:text-yellow-500"&gt;
-                  <Mail className="h-4 w-4" /&gt; Email
-                </a&gt;
-              </div&gt;
-            </CardContent&gt;
-          </Card&gt;
-        </div&gt;
-      </div&gt;
-    </Section&gt;
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4 space-y-2 text-sm text-foreground/80">
+              <p>Saya terbuka untuk kolaborasi, freelance, atau full-time.</p>
+              <div className="flex gap-3 pt-2">
+                <a href="#" className="inline-flex items-center gap-2 text-foreground/70 hover:text-yellow-500">
+                  <Github className="h-4 w-4" /> GitHub
+                </a>
+                <a href="#" className="inline-flex items-center gap-2 text-foreground/70 hover:text-yellow-500">
+                  <Linkedin className="h-4 w-4" /> LinkedIn
+                </a>
+                <a href="mailto:kang.clone@example.com" className="inline-flex items-center gap-2 text-foreground/70 hover:text-yellow-500">
+                  <Mail className="h-4 w-4" /> Email
+                </a>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </Section>
   );
 }
 
 function Footer() {
   return (
-    <footer className="border-t border-border mt-12"&gt;
-      <div className="mx-auto max-w-6xl px-4 py-8 text-sm flex flex-col md:flex-row items-center justify-between gap-4"&gt;
-        <span className="text-foreground/60"&gt;© {new Date().getFullYear()} Kang Clone. All rights reserved.</span&gt;
-        <div className="flex items-center gap-4"&gt;
-          <a href="#" className="text-foreground/70 hover:text-yellow-500"&gt;<Github className="h-4 w-4" /&gt;</a&gt;
-          <a href="#" className="text-foreground/70 hover:text-yellow-500"&gt;<Linkedin className="h-4 w-4" /&gt;</a&gt;
-          <a href="mailto:kang.clone@example.com" className="text-foreground/70 hover:text-yellow-500"&gt;<Mail className="h-4 w-4" /&gt;</a&gt;
-        </div&gt;
-      </div&gt;
-    </footer&gt;
+    <footer className="border-t border-border mt-12">
+      <div className="mx-auto max-w-6xl px-4 py-8 text-sm flex flex-col md:flex-row items-center justify-between gap-4">
+        <span className="text-foreground/60">© {new Date().getFullYear()} Kang Clone. All rights reserved.</span>
+        <div className="flex items-center gap-4">
+          <a href="#" className="text-foreground/70 hover:text-yellow-500"><Github className="h-4 w-4" /></a>
+          <a href="#" className="text-foreground/70 hover:text-yellow-500"><Linkedin className="h-4 w-4" /></a>
+          <a href="mailto:kang.clone@example.com" className="text-foreground/70 hover:text-yellow-500"><Mail className="h-4 w-4" /></a>
+        </div>
+      </div>
+    </footer>
   );
 }
 
@@ -387,22 +387,22 @@ export default function Portfolio() {
   const [data, setData] = useLocalStorage("kc_data", initialData);
   const [photo, setPhoto] = useLocalStorage("kc_profile_photo", "");
 
-  const addProject = (p) =&gt; {
-    setData((d) =&gt; ({ ...d, projects: [p, ...d.projects] }));
+  const addProject = (p) => {
+    setData((d) => ({ ...d, projects: [p, ...d.projects] }));
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground"&gt;
-      <Nav /&gt;
-      <main&gt;
-        <Hero profilePhoto={photo} setProfilePhoto={setPhoto} profile={data.profile} /&gt;
-        <About profile={data.profile} /&gt;
-        <Projects items={data.projects} onAdd={addProject} /&gt;
-        <Skills items={data.skills} /&gt;
-        <Experience items={data.experience} /&gt;
-        <Contact /&gt;
-      </main&gt;
-      <Footer /&gt;
-    </div&gt;
+    <div className="min-h-screen bg-background text-foreground">
+      <Nav />
+      <main>
+        <Hero profilePhoto={photo} setProfilePhoto={setPhoto} profile={data.profile} />
+        <About profile={data.profile} />
+        <Projects items={data.projects} onAdd={addProject} />
+        <Skills items={data.skills} />
+        <Experience items={data.experience} />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   );
 }
