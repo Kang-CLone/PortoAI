@@ -23,10 +23,10 @@ import {
   User,
 } from "lucide-react";
 
-const Section = ({ id, children }) =&gt; (
-  <section id={id} className="scroll-mt-24"&gt;
+const Section = ({ id, children }) => (
+  <section id={id} className="scroll-mt-24">
     {children}
-  </section&gt;
+  </section>
 );
 
 function useReveal() {
